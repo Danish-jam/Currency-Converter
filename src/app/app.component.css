@@ -82,6 +82,8 @@ label {
 
 .swap-btn:hover {
   transform: rotate(180deg);
+  background-color: #3b82f6;
+  color: #fff;
 }
 
 .convert-btn {

@@ -1,12 +1,6 @@
-import {
-  AfterViewInit,
-  Component,
-
-  OnInit,
-  ViewChild,
-} from '@angular/core';
+import { Component, OnInit, } from '@angular/core';
 import { CurrencyService } from './Services/currency.service';
-import { window } from 'rxjs';
+
 
 @Component({
   selector: 'app-root',
@@ -17,13 +11,13 @@ export class AppComponent implements OnInit {
   title = 'changecurrency';
   currency_from: any;
   currency_to: any;
-  public amount_value: any;
   currencies: any
   amount: any = "1.00";
   isFromOpen_Form = false;
   isFromOpen_To = false;
   fromDropdownOpen = false;
-  currencySearch = '';
+  currencySearch_Form = '';
+  currencySearch_To = '';
   loading: boolean = true
   convertAmount: any
   firstAmontRate: any
@@ -35,13 +29,11 @@ export class AppComponent implements OnInit {
 
   ngOnInit(): void {
     this.service.getCurrenciesPromise().then((data) => {
-      setTimeout(() => {
-        this.currency_from = data[0];
-        this.currency_to = data[4];
-        this.currencies = data
-        console.log(data);
-        this.loading = false
-      }, 3000);
+      this.currency_from = data[0];
+      this.currency_to = data[4];
+      this.currencies = data
+      console.log(data);
+      this.loading = false
     }
     );
   }
@@ -50,6 +42,8 @@ export class AppComponent implements OnInit {
     const currency_First = this.currency_from;
     this.currency_from = this.currency_to;
     this.currency_to = currency_First;
+    this.isFromOpen_Form = false
+    this.isFromOpen_To = false
   }
 
 
@@ -57,24 +51,24 @@ export class AppComponent implements OnInit {
     this.isFromOpen_Form = !this.isFromOpen_Form
     this.isFromOpen_To = false
     this.convertedCurrencyDetails = false
+    this.currencySearch_Form = '';
   }
   toggleToDropdown() {
     this.isFromOpen_To = !this.isFromOpen_To
     this.isFromOpen_Form = false
     this.convertedCurrencyDetails = false
+    this.currencySearch_To = '';
   }
 
   setFromCurrency(c: any) {
     this.currency_from = c;
     this.fromDropdownOpen = false;
-    this.currencySearch = ''
     this.isFromOpen_Form = false
   }
 
   setToCurrency(c: any) {
     this.currency_to = c;
     this.fromDropdownOpen = false;
-    this.currencySearch = ''
     this.isFromOpen_To = false
   }
 
@@ -83,9 +77,9 @@ export class AppComponent implements OnInit {
     this.firstAmontRate = this.currency_from.rate / this.currency_to.rate
     this.converterAmontRate = this.currency_to.rate / this.currency_from.rate
     const now = new Date();
-    this.currentDateTime = now.toLocaleString(); 
+    this.currentDateTime = now.toLocaleString();
     this.convertedCurrencyDetails = true
   }
 
-  
+
 }

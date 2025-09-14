@@ -22,7 +22,7 @@
               type="button" (click)="toggleFromDropdown()">
               <span class="d-flex align-items-center">
                 <span class="currency-flag currency-flag-{{currency_from?.name?.toLowerCase()}} me-2"></span>
-                {{currency_from?.name}} - {{currency_from?.full_name}}
+                {{currency_from?.name}} - {{currency_from?.full_name | summary : 20}}
               </span>
               <span class="caret">&#9662;</span>
             </button>
@@ -31,19 +31,17 @@
             <ul class="dropdown-menu show w-100 p-0" *ngIf="isFromOpen_Form">
               <!-- Search bar -->
               <li class="p-2 sticky-top bg-white">
-                <input #searchInput type="text" class="form-control" placeholder="Search currency or country..."
-                  [(ngModel)]="currencySearch" (click)="$event.stopPropagation()">
+                <input #searchInputFrom type="text" class="form-control" placeholder="Search currency or country..."
+                  [(ngModel)]="currencySearch_Form" (click)="$event.stopPropagation()">
               </li>
 
               <!-- Scrollable Currency List -->
               <div class="currency-list">
-                <ng-container *ngFor="let c of currencies">
-                  <li *ngIf="!currencySearch ||
-                 c.name.toLowerCase().includes(currencySearch.toLowerCase()) || 
-                 c.full_name.toLowerCase().includes(currencySearch.toLowerCase())" (click)="setFromCurrency(c)">
+                <ng-container *ngFor="let c of currencies | filterCurrency:currencySearch_Form">
+                  <li (click)="setFromCurrency(c)">
                     <a class="dropdown-item d-flex align-items-center">
                       <span class="currency-flag currency-flag-{{c?.name?.toLowerCase()}} me-2"></span>
-                      {{c?.name}} - {{c?.full_name.slice(0,15)}}...
+                      {{c?.name}} - {{c?.full_name | summary : 20}}
                     </a>
                   </li>
                 </ng-container>
@@ -68,7 +66,7 @@
               type="button" (click)="toggleToDropdown()">
               <span class="d-flex align-items-center">
                 <span class="currency-flag currency-flag-{{currency_to?.name?.toLowerCase()}} me-2"></span>
-                {{currency_to?.name}} - {{currency_to?.full_name}}
+                {{currency_to?.name}} - {{currency_to?.full_name | summary : 20}}
               </span>
               <span class="caret">&#9662;</span>
             </button>
@@ -77,19 +75,17 @@
             <ul class="dropdown-menu show w-100 p-0" *ngIf="isFromOpen_To">
               <!-- Search bar -->
               <li class="p-2 sticky-top bg-white">
-                <input #searchInput type="text" class="form-control" placeholder="Search currency or country..."
-                  [(ngModel)]="currencySearch" (click)="$event.stopPropagation()">
+                <input #searchInputTo type="text" class="form-control" placeholder="Search currency or country..."
+                  [(ngModel)]="currencySearch_To" (click)="$event.stopPropagation()">
               </li>
 
               <!-- Scrollable Currency List -->
               <div class="currency-list">
-                <ng-container *ngFor="let c of currencies">
-                  <li *ngIf="!currencySearch || 
-                 c.name.toLowerCase().includes(currencySearch.toLowerCase()) || 
-                 c.full_name.toLowerCase().includes(currencySearch.toLowerCase())" (click)="setToCurrency(c)">
+                <ng-container *ngFor="let c of currencies | filterCurrency:currencySearch_To">
+                  <li (click)="setToCurrency(c)">
                     <a class="dropdown-item d-flex align-items-center">
                       <span class="currency-flag currency-flag-{{c?.name?.toLowerCase()}} me-2"></span>
-                      {{c?.name}} - {{c?.full_name.slice(0,15)}}...
+                      {{c?.name}} - {{c?.full_name | summary : 20}}
                     </a>
                   </li>
                 </ng-container>
